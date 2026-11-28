@@ -83,7 +83,7 @@ sequenceDiagram
     A->>M: system prompt + context snapshot + last 6 turns + question, tools bound
     M-->>A: tool_call entity_history(object="blue ford f150")
     A->>T: entity_history(...)
-    T->>DB: parse "blue ford f150" → {vehicle, blue, Ford, F150}; SQL on detections
+    T->>DB: parse "blue ford f150" into vehicle/blue/Ford/F150, then SQL on detections
     DB-->>T: sightings, entries, timeline
     T-->>A: JSON (≤ 6,000 chars)
     A->>M: ToolMessage(result)

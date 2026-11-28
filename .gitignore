@@ -6,3 +6,4 @@ data/*.db
 data/*.db-*
 data/vlm_feed.json
 .env
+.preview/
