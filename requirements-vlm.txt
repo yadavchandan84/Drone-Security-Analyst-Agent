@@ -1,0 +1,8 @@
+# Optional: local VLM captioning of real images / video (BLIP) and frame extraction
+transformers>=4.40
+torch
+pillow
+opencv-python
+# Optional extra LLM providers for the agent
+# langchain-google-genai
+# langchain-ollama

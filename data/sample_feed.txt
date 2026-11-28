@@ -1,0 +1,18 @@
+# Plain-text feed in the assignment's format.
+# Telemetry lines set the current time/location; frame lines inherit them.
+Time: 00:01, Location: Gate, Altitude: 35, Battery: 92
+Frame 1: Person in dark hoodie loitering near main gate
+Time: 00:03, Location: Gate, Altitude: 35, Battery: 91
+Frame 2: Person in dark hoodie standing at main gate
+Time: 08:15, Location: Gate, Altitude: 40, Battery: 88
+Frame 3: Blue Ford F150 pickup truck entering through main gate
+Time: 10:00, Location: Gate, Altitude: 40, Battery: 70
+Frame 4: Blue Ford F150 exiting through main gate
+Time: 11:58, Location: Gate, Altitude: 40, Battery: 64
+Frame 5: Blue Ford F150 entering through main gate
+Time: 12:00, Location: Garage, Altitude: 38, Battery: 63
+Frame 6: Blue Ford F150 parked at garage
+Time: 19:40, Location: Back Yard, Altitude: 30, Battery: 15
+Frame 7: Dog walking in back yard
+Time: 23:10, Location: Fence, Altitude: 32, Battery: 85
+Frame 8: Two people climbing the perimeter fence
