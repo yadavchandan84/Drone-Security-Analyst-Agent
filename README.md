@@ -5,7 +5,8 @@ telemetry and video frames, turns each frame into structured detections, keeps a
 who and what was seen, raises real-time security and safety alerts, indexes every frame in a
 queryable database, and answers follow-up questions in natural language.
 
-**Live demo:** https://drone-security-analyst-agent-nqzcqh5do3w6wgh4wcdk6y.streamlit.app/
+**Live demo:** https://drone-security-analyst-agent-nqzcqh5do3w6wgh4wcdk6y.streamlit.app/ ·
+**Documentation:** https://drone-security-analyst-agent-nqzcqh5do3w6wgh4wcdk6y.streamlit.app/Documentation
 
 ```
 LOG    Blue Ford F150 spotted at garage, 12:00 (parked).

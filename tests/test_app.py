@@ -19,6 +19,18 @@ def test_dashboard_loads_and_agent_answers(monkeypatch):
     assert any("entered 2 time(s)" in m.markdown[0].value for m in at.chat_message if m.markdown)
 
 
+def test_documentation_page_renders_every_document():
+    page = str(Path(APP).parent / "pages" / "Documentation.py")
+    at = AppTest.from_file(page, default_timeout=60).run()
+    assert not at.exception
+    for option in at.sidebar.radio[0].options:
+        at.sidebar.radio[0].set_value(option).run()
+        assert not at.exception, option
+    at.sidebar.radio[0].set_value("Architecture & design").run()
+    images = [e for e in at.main if type(e).__name__ == "Image"]
+    assert len(images) == 4  # all four diagrams found as PNGs
+
+
 def test_dashboard_processes_sample_text_feed(monkeypatch):
     monkeypatch.setenv("DRONE_AGENT_LLM", "none")
     at = AppTest.from_file(APP, default_timeout=60).run()

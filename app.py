@@ -1,4 +1,4 @@
-"""Streamlit dashboard for the Drone Security Analyst Agent.
+﻿"""Streamlit dashboard for the Drone Security Analyst Agent.
 
     streamlit run app.py
 """
@@ -20,9 +20,9 @@ from drone_agent.summary import detailed_summary, recommendations, summarize_one
 from drone_agent.tools import AnalystTools
 
 ROOT = Path(__file__).parent
-SEV_ICON = {"LOW": "🔵", "MEDIUM": "🟡", "HIGH": "🟠", "CRITICAL": "🔴"}
+SEV_ICON = {"LOW": "ðŸ”µ", "MEDIUM": "ðŸŸ¡", "HIGH": "ðŸŸ ", "CRITICAL": "ðŸ”´"}
 
-st.set_page_config(page_title="Drone Security Analyst Agent", page_icon="🛸", layout="wide")
+st.set_page_config(page_title="Drone Security Analyst Agent", page_icon="ðŸ›¸", layout="wide")
 
 # Streamlit Cloud secrets -> env, so the LangChain agent can pick up a key if one is configured
 for key in ("OPENAI_API_KEY", "GOOGLE_API_KEY", "DRONE_AGENT_LLM", "OPENAI_MODEL"):
@@ -46,7 +46,7 @@ def process(feed, label: str, live_area=None, delay: float = 0.0) -> None:
             pipe.process_frame(item)
             if live_area is not None:
                 with live_area.container():
-                    st.caption(f"Frame {item.frame_id} · {item.timestamp:%H:%M} · {item.description}")
+                    st.caption(f"Frame {item.frame_id} Â· {item.timestamp:%H:%M} Â· {item.description}")
                     for a in alerts[-3:][::-1]:
                         st.write(f"{SEV_ICON.get(a.severity.value, '')} **[{a.severity.value}]** {a.message}")
                 time.sleep(delay)
@@ -74,7 +74,7 @@ tools = AnalystTools(index)
 
 # ----------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.header("🛸 Feed")
+    st.header("ðŸ›¸ Feed")
     source = st.radio("Input", ["Built-in 24h scenario", "Sample text feed", "Paste / upload text feed"])
     text_feed = None
     if source == "Paste / upload text feed":
@@ -83,7 +83,7 @@ with st.sidebar:
                       "Time: 12:00, Location: Garage\nFrame 2: Blue Ford F150 parked at garage\n"
         text_feed = up.read().decode("utf-8") if up else st.text_area("Feed text", default_txt, height=180)
     live = st.checkbox("Replay as live stream", value=False)
-    if st.button("▶ Process feed", type="primary", use_container_width=True):
+    if st.button("â–¶ Process feed", type="primary", width="stretch"):
         if source == "Built-in 24h scenario":
             feed = default_scenario()
         elif source == "Sample text feed":
@@ -105,7 +105,7 @@ st.write(summarize_one_sentence(index))
 
 if st.session_state.get("live_request"):
     feed, label = st.session_state.pop("live_request")
-    st.subheader("📡 Live processing")
+    st.subheader("ðŸ“¡ Live processing")
     process(feed, label, live_area=st.empty(), delay=0.35)
     st.rerun()
 
@@ -117,7 +117,7 @@ c3.metric("Alerts", stats["alerts"])
 c4.metric("Critical", sum(1 for a in index.query_alerts() if a["severity"] == "CRITICAL"))
 
 tab_proc, tab_idx, tab_alerts, tab_agent, tab_scale, tab_about = st.tabs(
-    ["📜 Logs & alerts", "🗂 Frame index", "🚨 Alerts & summary", "💬 Ask the agent", "📈 Scalability", "ℹ️ About"])
+    ["ðŸ“œ Logs & alerts", "ðŸ—‚ Frame index", "ðŸš¨ Alerts & summary", "ðŸ’¬ Ask the agent", "ðŸ“ˆ Scalability", "â„¹ï¸ About"])
 
 # ----------------------------------------------------------------- logs
 with tab_proc:
@@ -125,7 +125,7 @@ with tab_proc:
     with left:
         st.subheader("Event log")
         st.dataframe(pd.DataFrame([{"time": l["ts"][11:16], "event": l["message"]} for l in index.logs()]),
-                     hide_index=True, use_container_width=True, height=520)
+                     hide_index=True, width="stretch", height=520)
     with right:
         st.subheader("Real-time alerts")
         for a in st.session_state.alerts:
@@ -146,13 +146,13 @@ with tab_idx:
     start = q3.text_input("From", placeholder="22:00")
     end = q4.text_input("To", placeholder="05:00")
     text = q5.text_input("Free text", placeholder="hoodie")
-    st.caption("Examples: object `truck` → all truck events · `person` from `22:00` to `05:00` → night activity "
-               "(windows can wrap midnight) · free text `fence`.")
+    st.caption("Examples: object `truck` â†’ all truck events Â· `person` from `22:00` to `05:00` â†’ night activity "
+               "(windows can wrap midnight) Â· free text `fence`.")
     try:
         res = tools.search_frames(object=obj or None, zone=None if zone == "(any)" else zone,
                                   start_time=start or None, end_time=end or None, text=text or None, limit=500)
         st.write(f"**{res['count']}** frame(s)")
-        st.dataframe(pd.DataFrame(res["frames"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(res["frames"]), hide_index=True, width="stretch")
     except ValueError as exc:
         st.error(f"Bad time value: {exc}. Use HH:MM.")
 
@@ -160,9 +160,9 @@ with tab_idx:
         rows = [dict(r) for r in index.conn.execute(
             "SELECT frame_id, substr(ts,12,5) AS time, zone, object_type, subtype, color, make, model, action, "
             "clothing, label, entity_key, confidence FROM detections ORDER BY ts")]
-        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     with st.expander("Tracked entities"):
-        st.dataframe(pd.DataFrame(index.entity_stats()), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(index.entity_stats()), hide_index=True, width="stretch")
 
 # ----------------------------------------------------------------- alerts
 with tab_alerts:
@@ -171,12 +171,12 @@ with tab_alerts:
     st.dataframe(pd.DataFrame([{"time": a["ts"][11:16], "severity": f"{SEV_ICON.get(a['severity'], '')} {a['severity']}",
                                 "message": a["message"], "rules": a["rule_ids"],
                                 "recommendation": a["recommendation"]} for a in al]),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
     st.subheader("Video summary")
     st.code(detailed_summary(index), language=None)
     st.subheader("Recommended actions")
     for r in recommendations(index):
-        st.write("• " + r)
+        st.write("â€¢ " + r)
 
 # ----------------------------------------------------------------- agent
 with tab_agent:
@@ -187,13 +187,13 @@ with tab_agent:
                 "How many times did the blue Ford F150 enter today?", "When was it last seen?",
                 "Any alerts at night?", "What should I do?", "Summarize the video"]
     cols = st.columns(len(examples))
-    clicked = next((q for c, q in zip(cols, examples) if c.button(q, use_container_width=True)), None)
+    clicked = next((q for c, q in zip(cols, examples) if c.button(q, width="stretch")), None)
     for role, msg, trace in st.session_state.chat:
         with st.chat_message(role):
             st.markdown(msg.replace("\n", "  \n"))
             if trace:
                 st.caption("tools: " + ", ".join(f"{t['tool']}({t['args']})" for t in trace))
-    question = st.chat_input("Ask about the patrol…") or clicked
+    question = st.chat_input("Ask about the patrolâ€¦") or clicked
     if question:
         try:
             answer = agent.ask(question)
@@ -209,7 +209,7 @@ with tab_scale:
     if st.button("Run benchmark"):
         bpipe = SecurityPipeline(FrameIndex(":memory:"))
         t0 = time.perf_counter()
-        with st.spinner(f"Processing {n:,} frames…"):
+        with st.spinner(f"Processing {n:,} framesâ€¦"):
             bpipe.run(random_scenario(n, seed=1), collect=False)
         elapsed = time.perf_counter() - t0
         bst = bpipe.index.stats()
@@ -230,9 +230,9 @@ with tab_scale:
 # ----------------------------------------------------------------- about
 with tab_about:
     st.markdown("""
-**Pipeline:** telemetry + frame → fuse (zone from telemetry) → describe (simulated text / BLIP / GPT-4o-mini)
-→ detect objects, actions, cues → track entities across the day → rules (merge, escalate, cooldown) → alert
-→ SQLite index (frames, detections, alerts, FTS5).
+**Pipeline:** telemetry + frame â†’ fuse (zone from telemetry) â†’ describe (simulated text / BLIP / GPT-4o-mini)
+â†’ detect objects, actions, cues â†’ track entities across the day â†’ rules (merge, escalate, cooldown) â†’ alert
+â†’ SQLite index (frames, detections, alerts, FTS5).
 
 **Agent:** LangChain tool-calling loop over `search_frames`, `get_alerts`, `entity_history`, `list_objects`,
 `video_summary`, `recommend_actions`, with bounded context (snapshot + last 6 turns). Without an API key, an offline
@@ -240,4 +240,4 @@ analyst uses the same tools.
 """)
     st.subheader("Scenario timeline")
     st.dataframe(pd.DataFrame([{"time": t, "zone": z, "frame description": d or "(telemetry only)"}
-                               for t, z, d in DEFAULT_TIMELINE]), hide_index=True, use_container_width=True)
+                               for t, z, d in DEFAULT_TIMELINE]), hide_index=True, width="stretch")
