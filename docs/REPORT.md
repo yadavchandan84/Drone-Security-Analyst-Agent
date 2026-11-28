@@ -3,7 +3,7 @@
 > Draft for the PDF submission. Fill in the items marked **[TODO]**, then export, for example with
 > VS Code "Markdown PDF" or `pandoc docs/REPORT.md -o report.pdf`.
 
-**Candidate:** [TODO name] · **Repository:** https://github.com/yadavchandan84/Drone-Security-Analyst-Agent (private) · **Live demo:** [TODO Streamlit URL] · **Demo videos:** [TODO Drive links]
+**Candidate:** [TODO name] · **Repository:** https://github.com/yadavchandan84/Drone-Security-Analyst-Agent (private) · **Live demo:** https://drone-security-analyst-agent-nqzcqh5do3w6wgh4wcdk6y.streamlit.app/ · **Demo videos:** [TODO Drive links]
 
 ## 1. Summary
 I built a working prototype of a security analyst agent for a docked patrol drone. It processes a
