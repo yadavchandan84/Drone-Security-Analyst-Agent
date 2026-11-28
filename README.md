@@ -96,6 +96,21 @@ python -m drone_agent run --feed data/vlm_feed.json
 
 The global `--db` option goes before the sub-command: `python -m drone_agent --db data/other.db run`.
 
+## Web dashboard (Streamlit)
+
+```powershell
+streamlit run app.py        # http://localhost:8501
+```
+
+The dashboard has six tabs: logs and real-time alerts (with an optional live replay), frame index search,
+alerts with the summary and recommended actions, chat with the agent (shows the tool trace), a scalability
+benchmark, and an About tab with the scenario timeline. You can process the built-in scenario, the sample
+text feed, or your own pasted or uploaded feed.
+
+**Deploying on Streamlit Community Cloud:** go to share.streamlit.io → Create app → pick this repo, branch
+`main`, main file `app.py` → Deploy. Private repos work once your GitHub account is authorised. For LLM mode,
+add `OPENAI_API_KEY = "sk-..."` under the app's Settings → Secrets. Without it, the offline analyst is used.
+
 ## Project layout
 
 ```
